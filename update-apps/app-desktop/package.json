@@ -1,0 +1,51 @@
+{
+  "name": "lua-deobfuscator-plus-desktop",
+  "productName": "Lua Deobfuscator++",
+  "version": "1.0.0",
+  "description": "Lua Deobfuscator++ \u2014 desktop app with every engine built in",
+  "author": "C00lhack x Sskid",
+  "main": "main.cjs",
+  "scripts": {
+    "prepare-app": "node prepare.mjs",
+    "start": "npm run prepare-app && electron .",
+    "dist": "npm run prepare-app && electron-builder --win nsis --x64",
+    "dist:zip": "npm run prepare-app && electron-builder --win zip --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.c00lhack.luadeobfuscatorplus",
+    "productName": "Lua Deobfuscator++",
+    "files": [
+      "main.cjs",
+      "site/**",
+      "server/**"
+    ],
+    "extraResources": [
+      {
+        "from": "tools",
+        "to": "tools"
+      }
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Lua-Deobfuscator-Plus-Setup.${ext}"
+    },
+    "artifactName": "Lua-Deobfuscator-Plus-Windows.${ext}"
+  }
+}

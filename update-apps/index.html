@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lua Deobfuscator++</title>
+<meta name="description" content="Lua Deobfuscator++ — unwrap Ironveil, Prometheus and LuaObfuscator.com scripts right in your browser.">
+<link rel="icon" href="./favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="grid"></div>
+<main class="wrap">
+  <header class="hero">
+    <div class="logo"><svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 22l-9 10 9 10M44 22l9 10-9 10"/><path d="M32 24v16M24 32h16" stroke-width="4.5"/></svg></div>
+    <div class="ttl">
+      <h1>Lua Deobfuscator<span class="pp">++</span></h1>
+      <p>Unwrap Ironveil, Prometheus &amp; LuaObfuscator.com scripts — entirely in your browser.</p>
+    </div>
+    <div class="badges"><span>⚡ Runs offline</span><span>🔒 Nothing is uploaded</span></div>
+  </header>
+
+  <nav id="engines" class="engines" role="tablist" aria-label="Engine"></nav>
+  <p id="desc" class="desc"></p>
+  <div id="rail" class="rail" hidden></div>
+
+  <section class="toolbar">
+    <button class="ghost" id="open">📂 Open file</button>
+    <button class="ghost" id="paste">📋 Paste</button>
+    <button class="ghost" id="clear">🗑 Clear</button>
+    <input type="file" id="file" accept=".lua,.luau,.txt,.js,text/plain" hidden>
+    <label class="sw" id="forceWrap" hidden><input type="checkbox" id="force"><span>Skip Prometheus detection</span></label>
+    <label class="sw" id="peelWrap"><input type="checkbox" id="peel"><span>Peel all layers</span></label>
+    <label class="sw" id="brWrap" title="Some bridge engines run the script in a sandbox"><input type="checkbox" id="useBridge"><span>Also try bridge engines</span></label>
+    <span class="sp"></span>
+    <button class="run" id="run"><span>Deobfuscate</span><kbd>Ctrl+Enter</kbd></button>
+  </section>
+
+  <section id="auto" class="auto" hidden></section>
+
+  <section class="panes">
+    <div class="pane">
+      <div class="ph"><h2>Obfuscated input</h2><span id="inMeta" class="meta"></span></div>
+      <textarea id="inp" dir="ltr" spellcheck="false" wrap="off" placeholder="Paste obfuscated Lua here, or drop a file anywhere on the page…"></textarea>
+    </div>
+    <div class="pane">
+      <div class="ph"><h2>Result</h2><span id="outMeta" class="meta"></span><span class="sp"></span>
+        <button class="ghost sm" id="copy" disabled>Copy</button>
+        <button class="ghost sm" id="dl" disabled>Download</button>
+        <button class="ghost sm" id="reuse" disabled title="Move the result into the input to peel another layer">Use as input</button>
+      </div>
+      <textarea id="out" dir="ltr" spellcheck="false" wrap="off" readonly placeholder="The cleaned script appears here."></textarea>
+    </div>
+  </section>
+
+  <div id="stats" class="stats"></div>
+  <div id="status" class="status" hidden aria-live="polite"></div>
+  <details id="report" class="report" hidden><summary>Pipeline report</summary><div id="repBody"></div></details>
+
+  <section class="desk">
+    <h2>Bridge engines <span id="dot" class="dot"></span></h2>
+    <p>Luraph V15, Moonsec V2, XHider, Hercules, IronBrew 2, MoonVeil and obfuscator.io need native runtimes. All engines are bundled in <code>desktop/tools</code>; start the small local bridge and they run straight from this page — nothing leaves your machine.</p>
+    <div class="brow"><input id="bUrl" value="http://localhost:8787" spellcheck="false" aria-label="Bridge URL"><button class="ghost" id="bConn">Connect</button><span id="bMsg" class="meta"></span></div>
+    <pre class="cmd">npm run bridge</pre>
+  </section>
+
+  <footer>
+    <div class="credit">Made with <i>♥</i> by <b>C00lhack</b> <span class="x">×</span> <b>Sskid</b>
+      <span class="fa" lang="fa" dir="rtl">کول هک - اس اس کید</span></div>
+    <div class="fine">Deep Prometheus pipeline engine by <a href="https://leakd.fr" target="_blank" rel="noopener">LeakD</a> (MIT). Output is best-effort — always review the result.</div>
+  </footer>
+</main>
+<div class="drop" id="drop"><div>Drop a Lua file to load it</div></div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
